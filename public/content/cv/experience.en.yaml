@@ -1,6 +1,6 @@
 experience:
   - id: team-international
-    company: Team International — BriteCore (staff augmentation)
+    company: BriteCore — via Team International (staff augmentation)
     role: Fullstack Software Engineer
     type: fulltime
     location: Remote
@@ -17,9 +17,9 @@ experience:
       - Implementing CI/CD pipelines and DevOps best practices
       - Collaborating with the BriteCore engineering team across time zones
     achievements:
-      - Built an AI agent that produces summarized views of insurance policies, reducing the time end users spend on manual policy lookups
-      - Co-built a new state-machine-driven billing engine for the policy billing lifecycle
-      - Built an event producer that fans BriteCore domain events to internal and external event engines, enabling near-real-time downstream consumers
+      - Built an AI agent that summarizes insurance policies for underwriters and agents, pulling findings from multiple sources to replace manual lookups
+      - Co-built, in a team of 5, a state-machine-driven billing engine for the policy billing lifecycle, serving ~50 tenants with 1,000+ policies each
+      - Built an event producer that fans BriteCore domain events to internal and external event engines in near real time, now used and extended by ~10 modules
       - Built the agent harness (tool definitions, context assembly, guardrails, retries) and RAG pipelines that ground answers in policy data, traced and evaluated with Langfuse
       - Refactored legacy services and shipped new APIs across the BriteCore platform; upgraded internal tools from Python 2 to Python 3
     technologies:
@@ -36,7 +36,7 @@ experience:
 
   - id: blackboard
     company: Blackboard
-    role: Technical Lead
+    role: Senior Software Engineer
     type: fulltime
     location: Remote
     start_date: "2020-02"
@@ -51,7 +51,8 @@ experience:
       - Running design reviews and architectural decisions
       - Mentoring engineers and conducting code reviews
     achievements:
-      - Designed and implemented a new serverless LTI service that decoupled functionality from the LMS monolith
+      - Designed and implemented a serverless LTI service that decoupled functionality from the LMS monolith, used across the entire Blackboard client base and handling 10M+ requests
+      - Tech lead for the Development and Relations teams, running design reviews, architecture decisions and mentoring
       - Migrated LMS integration to a serverless stack using AWS Cloud Services
       - Built deployment pipelines for the new serverless infrastructure
     technologies:

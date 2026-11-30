@@ -23,6 +23,7 @@ categories:
         proficiency: 3
         years: 3
         featured: false
+        short_cv: false
       - name: Bash
         proficiency: 4
         years: 8
@@ -31,6 +32,7 @@ categories:
         proficiency: 3
         years: 2
         featured: false
+        short_cv: false
 
   - name: AI & LLM Tooling
     slug: ai-llm-tooling
@@ -48,10 +50,12 @@ categories:
         proficiency: 3
         years: 1
         featured: true
+        short_cv: false
       - name: OpenAI Codex
         proficiency: 3
         years: 1
         featured: true
+        short_cv: false
       - name: LangChain
         proficiency: 4
         years: 2
@@ -106,10 +110,12 @@ categories:
         proficiency: 4
         years: 3
         featured: false
+        short_cv: false
       - name: Falcon
         proficiency: 3
         years: 2
         featured: false
+        short_cv: false
       - name: Express
         proficiency: 4
         years: 5
@@ -118,6 +124,7 @@ categories:
         proficiency: 3
         years: 3
         featured: false
+        short_cv: false
       - name: Spring Boot
         proficiency: 4
         years: 5
@@ -126,6 +133,7 @@ categories:
         proficiency: 3
         years: 3
         featured: true
+        short_cv: false
 
   - name: Frontend Frameworks
     slug: frontend-frameworks
@@ -143,18 +151,22 @@ categories:
         proficiency: 3
         years: 3
         featured: true
+        short_cv: false
       - name: Astro
         proficiency: 3
         years: 2
         featured: false
+        short_cv: false
       - name: Bootstrap
         proficiency: 4
         years: 8
         featured: false
+        short_cv: false
       - name: Material
         proficiency: 4
         years: 4
         featured: false
+        short_cv: false
 
   - name: Databases
     slug: databases
@@ -176,10 +188,12 @@ categories:
         proficiency: 3
         years: 4
         featured: false
+        short_cv: false
       - name: SQL Server
         proficiency: 3
         years: 3
         featured: true
+        short_cv: false
 
   - name: DevOps & CI/CD
     slug: devops-cicd
@@ -201,6 +215,7 @@ categories:
         proficiency: 4
         years: 5
         featured: false
+        short_cv: false
       - name: Terraform
         proficiency: 4
         years: 3
@@ -242,10 +257,12 @@ categories:
         proficiency: 4
         years: 3
         featured: false
+        short_cv: false
       - name: Kinesis
         proficiency: 3
         years: 2
         featured: false
+        short_cv: false
       - name: CloudWatch / X-Ray
         proficiency: 4
         years: 4
@@ -258,18 +275,22 @@ categories:
         proficiency: 4
         years: 5
         featured: true
+        short_cv: false
       - name: BPM implementation
         proficiency: 4
         years: 5
         featured: true
+        short_cv: false
       - name: SOA architecture
         proficiency: 4
         years: 4
         featured: true
+        short_cv: false
       - name: Bizagi
         proficiency: 4
         years: 2
         featured: false
+        short_cv: false
       - name: Apache Airflow
         proficiency: 4
         years: 3
@@ -282,10 +303,12 @@ categories:
         proficiency: 3
         years: 2
         featured: false
+        short_cv: false
       - name: Enterprise integration
         proficiency: 4
         years: 6
         featured: false
+        short_cv: false
 
   - name: Content Management
     slug: content-management
@@ -294,14 +317,17 @@ categories:
         proficiency: 5
         years: 4
         featured: true
+        short_cv: false
       - name: Content modelling
         proficiency: 4
         years: 4
         featured: true
+        short_cv: false
       - name: Content platform integration
         proficiency: 4
         years: 3
         featured: false
+        short_cv: false
 
   - name: Payments
     slug: payments
@@ -326,15 +352,19 @@ categories:
         proficiency: 5
         years: 10
         featured: false
+        short_cv: false
       - name: Figma
         proficiency: 3
         years: 3
         featured: false
+        short_cv: false
       - name: Postman
         proficiency: 4
         years: 6
         featured: false
+        short_cv: false
       - name: JIRA
         proficiency: 4
         years: 7
         featured: false
+        short_cv: false

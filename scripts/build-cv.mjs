@@ -50,8 +50,8 @@ const MONTHS = {
 }
 
 const WORDS = {
-  en: { present: 'Present', earlier: 'Earlier', roles: 'roles', impact: 'Selected Impact', experience: 'Experience', stack: 'Stack', education: 'Education', summary: 'Summary', projects: 'Projects', tech: 'Tech' },
-  es: { present: 'Presente', earlier: 'Anterior', roles: 'roles', impact: 'Logros Destacados', experience: 'Experiencia', stack: 'Stack', education: 'Educación', summary: 'Resumen', projects: 'Proyectos', tech: 'Tecnologías' }
+  en: { present: 'Present', earlier: 'Earlier', roles: 'roles', experience: 'Experience', stack: 'Stack', education: 'Education', summary: 'Summary', projects: 'Projects', tech: 'Tech' },
+  es: { present: 'Presente', earlier: 'Anterior', roles: 'roles', experience: 'Experiencia', stack: 'Stack', education: 'Educación', summary: 'Resumen', projects: 'Proyectos', tech: 'Tecnologías' }
 }
 
 
@@ -191,13 +191,6 @@ function designedHeader (profile, locale) {
 `
 }
 
-/** Strongest achievement from each of the N most recent roles. */
-function impactLines (experience, n = 3) {
-  return experience.slice(0, n)
-    .map((e) => (e.achievements ?? [])[0])
-    .filter(Boolean)
-}
-
 /** AI categories lead every designed CV: they are the headline of the profile. */
 const AI_SLUGS = ['ai-llm-tooling', 'agent-engineering']
 
@@ -206,6 +199,22 @@ function aiFirst (skills) {
     ...skills.filter((c) => AI_SLUGS.includes(c.slug)),
     ...skills.filter((c) => !AI_SLUGS.includes(c.slug))
   ]
+}
+
+/**
+ * The stack the one-page CV prints: everything not flagged `short_cv: false`.
+ *
+ * Opt-out rather than opt-in, so a newly added skill appears by default and
+ * leaving one off the page is always a visible line in the YAML. That is the
+ * difference from the old `featured` sidebar filter, which dropped skills as a
+ * side effect of a flag meant for the homepage. A category whose skills are
+ * all flagged disappears with them. The detailed and ATS variants ignore the
+ * flag and keep the full list for keyword coverage.
+ */
+function shortCvSkills (skills) {
+  return skills
+    .map((c) => ({ ...c, skills: c.skills.filter((s) => s.short_cv !== false) }))
+    .filter((c) => c.skills.length)
 }
 
 /**
@@ -225,21 +234,24 @@ function coreStrip (skills, locale) {
 
 function designedShort (data, locale) {
   const w = WORDS[locale]
-  const { profile, experience, education, skills } = data
+  const { profile, experience, education } = data
+  const skills = shortCvSkills(data.skills)
   const recent = experience.slice(0, 3)
   const older = experience.slice(3)
 
-  const impact = impactLines(experience)
-    .map((line) => `  \\item ${tex(line)}`)
-    .join('\n')
-
+  // No Selected Impact block. It lifted each role's first achievement out of
+  // the role, so the three strongest lines on the page carried no company or
+  // year and the roles were left with their weakest evidence. Achievements are
+  // ordered strongest-first in the YAML, so each role now leads with its own.
   const roles = recent.map((e) => {
-    const company = tex(String(e.company).split('—')[0].trim())
-    // Skip index 0: it has already been promoted into Selected Impact, and
-    // repeating it here would burn scarce one-page space on duplicate text.
-    const achievements = (e.achievements ?? []).slice(1, 4)
+    // "Client — via Agency (...)": the name before the dash is the headline,
+    // the rest is kept as a muted qualifier rather than dropped.
+    const [name, ...rest] = String(e.company).split('—').map((p) => p.trim())
+    const via = rest.length ? `{\\scriptsize\\color{muted}\\ \\textperiodcentered\\ ${tex(rest.join(' — '))}}` : ''
+    const company = tex(name)
+    const achievements = (e.achievements ?? []).slice(0, 4)
       .map((a) => `  \\item ${tex(a)}`).join('\n')
-    return `{\\small\\bfseries ${company}}\\hfill{\\scriptsize\\color{muted}${range(e, locale, { compact: true })}}\\par
+    return `{\\small\\bfseries ${company}}${via}\\hfill{\\scriptsize\\color{muted}${range(e, locale, { compact: true })}}\\par
 {\\footnotesize\\color{accent}${tex(e.role)}}\\par
 \\vspace{0.4mm}
 {\\footnotesize\\begin{itemize}
@@ -259,13 +271,12 @@ ${achievements}
     earlier = `{\\footnotesize\\color{muted}\\textbf{${tex(w.earlier)}}\\ ${from}–${to}\\ \\textperiodcentered\\ ${label}}\\par\n`
   }
 
-  // Full width, every category, every skill. An earlier revision put this in a
-  // 34%-wide sidebar filtered to `featured: true`, which silently dropped 32 of
-  // 52 skills — including half the AI stack and all the AWS detail. Never solve
-  // a fitting problem by deleting content the reader came for.
-  // The AI categories lead and get a larger face: they are the headline of the
-  // profile, and at scriptsize they read the same as Ruby and Apache Struts.
-  // Every category is still printed, so assertFullCoverage keeps holding.
+  // Full width, every skill shortCvSkills() lets through. An earlier revision
+  // put this in a 34%-wide sidebar filtered to `featured: true`, which silently
+  // dropped 32 of 52 skills — including half the AI stack and all the AWS
+  // detail. What is left off now is an explicit per-skill choice in the YAML,
+  // and assertFullCoverage still fails the build if anything else goes missing.
+  // The AI categories lead: they are the headline of the profile.
   const row = (cat, size) =>
     `{\\${size}\\bfseries ${tex(cat.name)}}\\ {\\${size}\\color{muted}${cat.skills.map((s) => tex(s.name)).join(' \\textperiodcentered\\ ')}}\\par
 \\vspace{0.9mm}
@@ -273,7 +284,7 @@ ${achievements}
   const stack =
     aiFirst(skills).filter((c) => AI_SLUGS.includes(c.slug)).map((c) => row(c, 'footnotesize')).join('') +
     '\\vspace{0.6mm}\n' +
-    aiFirst(skills).filter((c) => !AI_SLUGS.includes(c.slug)).map((c) => row(c, 'scriptsize')).join('')
+    aiFirst(skills).filter((c) => !AI_SLUGS.includes(c.slug)).map((c) => row(c, 'footnotesize')).join('')
 
   const edu = education.map((e) =>
     `{\\footnotesize\\bfseries ${tex(e.degree)}}\\par
@@ -296,12 +307,6 @@ ${(profile.languages ?? []).map((l) =>
 ${designedHeader(profile, locale)}${coreStrip(skills, locale)}{\\small ${tex(profile.summary)}}\\par
 \\vspace{1.2mm}
 
-\\cvsection{${tex(w.impact)}}
-{\\footnotesize\\begin{itemize}
-${impact}
-\\end{itemize}}
-
-\\vspace{1.2mm}
 \\noindent
 \\begin{minipage}[t]{0.635\\linewidth}
 \\cvsection{${tex(w.experience)}}
@@ -320,11 +325,6 @@ ${stack}
 
 /**
  * Brand-styled long form: single column, every role in full.
- *
- * Deliberately has no Selected Impact section. In the short variant that block
- * earns its space by surfacing three achievements the reader would otherwise
- * miss; here every achievement is already printed under its role, so an Impact
- * block would only duplicate text.
  *
  * Built to be scanned, not read: the core-stack strip carries the keyword
  * screen at the top, so the full Stack moves below Experience instead of
@@ -484,26 +484,28 @@ ${edu}
 // ---------------------------------------------------------------- build
 
 const VARIANTS = {
-  'en:short': { locale: 'en', out: 'cv.en', render: designedShort, maxPages: 1 },
+  'en:short': { locale: 'en', out: 'cv.en', render: designedShort, maxPages: 1, skills: shortCvSkills },
   'en:detailed': { locale: 'en', out: 'cv.en.detailed', render: designedDetailed, maxPages: 3 },
   'en:ats': { locale: 'en', out: 'cv.en.ats', render: atsPlain, maxPages: null },
-  'es:short': { locale: 'es', out: 'cv.es', render: designedShort, maxPages: 1 },
+  'es:short': { locale: 'es', out: 'cv.es', render: designedShort, maxPages: 1, skills: shortCvSkills },
   'es:detailed': { locale: 'es', out: 'cv.es.detailed', render: designedDetailed, maxPages: 3 },
   'es:ats': { locale: 'es', out: 'cv.es.ats', render: atsPlain, maxPages: null }
 }
 
 /**
- * Every variant must print every skill and every category label.
+ * Every variant must print every skill and every category label it is meant
+ * to carry: the full list, or for the short CV the list minus the skills
+ * flagged `short_cv: false`.
  *
  * This exists because an earlier short-CV layout filtered the sidebar to
  * `featured: true` to make it fit, silently dropping 32 of 52 skills — half the
  * AI stack and all the AWS detail — and nothing in the build complained. A
  * fitting problem must be solved with typography, not by discarding content.
  */
-function assertFullCoverage (key, data, source) {
+function assertFullCoverage (key, skills, source) {
   const expected = [
-    ...data.skills.map((c) => c.name),
-    ...data.skills.flatMap((c) => c.skills.map((s) => s.name))
+    ...skills.map((c) => c.name),
+    ...skills.flatMap((c) => c.skills.map((s) => s.name))
   ]
   // Escape via tex() so this check can never drift from how content is emitted.
   const missing = expected.filter((name) => !source.includes(tex(name)))
@@ -518,7 +520,7 @@ function buildVariant (key) {
   const v = VARIANTS[key]
   const data = loadAll(v.locale)
   const source = v.render(data, v.locale)
-  assertFullCoverage(key, data, source)
+  assertFullCoverage(key, v.skills ? v.skills(data.skills) : data.skills, source)
   const texPath = `${GEN}/${v.out}.tex`
   writeFileSync(texPath, source, 'utf8')
 

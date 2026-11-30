@@ -5,19 +5,19 @@ profile:
   # Sin nombrar al cliente actual ni decir "Actualmente": la sección de
   # experiencia ya lo indica, derivado de end_date.
   summary: >-
-    Ingeniero de software senior con más de 10 años construyendo sistemas
-    cloud-native sobre AWS, hoy enfocado en ingeniería de IA: agentes,
-    harnesses y RAG con LangChain, LangGraph y MCP, con trazabilidad en
-    Langfuse. Antes, una década en consultoría BPM/SOA, pagos y migraciones
-    de plataforma.
+    Ingeniero de software senior con más de 10 años de experiencia,
+    construyendo sistemas cloud-native sobre AWS desde 2018. Hoy enfocado en
+    ingeniería de IA: agentes, harnesses y RAG con LangChain, LangGraph y
+    MCP, con trazabilidad en Langfuse. Inicios en consultoría BPM/SOA e
+    integración empresarial.
   available: true
   availability_note: Disponible para nuevos roles senior · Remoto
   work_mode: Remoto (Américas / Europa)
   timezone: COT (UTC-5)
   languages:
     - code: en
-      label: English
-      level: Profesional
+      label: Inglés
+      level: C2
     - code: es
       label: Español
       level: Nativo
