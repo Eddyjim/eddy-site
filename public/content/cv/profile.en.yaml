@@ -6,10 +6,10 @@ profile:
   # Experience section carries who and when, derived from end_date, and a
   # hardcoded temporal claim here would silently go stale in four outputs.
   summary: >-
-    Senior software engineer with 10+ years building cloud-native systems
-    on AWS, now focused on AI engineering: agents, harnesses and RAG with
-    LangChain, LangGraph and MCP, traced with Langfuse. Before that, a
-    decade of BPM/SOA consulting, payments and platform migrations.
+    Senior software engineer with 10+ years of experience, building
+    cloud-native systems on AWS since 2018. Now focused on AI engineering:
+    agents, harnesses and RAG with LangChain, LangGraph and MCP, traced
+    with Langfuse. Started in BPM/SOA consulting and enterprise integration.
   available: true
   availability_note: Available for new senior roles · Remote-first
   work_mode: Remote (Americas / EU)
@@ -17,9 +17,9 @@ profile:
   languages:
     - code: en
       label: English
-      level: Professional
+      level: C2
     - code: es
-      label: Español
+      label: Spanish
       level: Native
   contact:
     email: eddy@eddyjim.com

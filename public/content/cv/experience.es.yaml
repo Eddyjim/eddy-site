@@ -1,6 +1,6 @@
 experience:
   - id: team-international
-    company: Team International — BriteCore (staff augmentation)
+    company: BriteCore — vía Team International (staff augmentation)
     role: Ingeniero de Software Fullstack
     type: fulltime
     location: Remoto
@@ -18,11 +18,11 @@ experience:
       - Implementación de pipelines CI/CD y mejores prácticas DevOps
       - Colaboración con el equipo de ingeniería de BriteCore a través de zonas horarias
     achievements:
-      - Construí un agente de IA que produce vistas resumidas de pólizas de seguros, reduciendo el tiempo que los usuarios finales dedican a consultas manuales
-      - Co-construí un nuevo motor de facturación basado en máquina de estados para el ciclo de vida de facturación de pólizas
-      - Construí un productor de eventos que distribuye eventos de dominio de BriteCore hacia motores internos y externos, habilitando consumidores en tiempo casi real
-      - Construí el harness del agente (definición de herramientas, ensamblado de contexto, guardrails, reintentos) y pipelines RAG que fundamentan las respuestas en datos de la póliza, con trazas y evaluación en Langfuse
-      - Refactoricé servicios legados y desarrollé nuevas APIs en la plataforma BriteCore; actualicé herramientas internas de Python 2 a Python 3
+      - Construcción de un agente de IA que resume pólizas de seguros para suscriptores y agentes, reuniendo hallazgos de múltiples fuentes para reemplazar consultas manuales
+      - Construcción, en un equipo de 5, de un motor de facturación basado en máquina de estados para el ciclo de vida de facturación de pólizas, que atiende ~50 tenants con más de 1.000 pólizas cada uno
+      - Construcción de un productor de eventos que distribuye eventos de dominio de BriteCore hacia motores internos y externos en tiempo casi real, hoy usado y extendido por ~10 módulos
+      - Construcción del harness del agente (definición de herramientas, ensamblado de contexto, guardrails, reintentos) y pipelines RAG que fundamentan las respuestas en datos de la póliza, con trazas y evaluación en Langfuse
+      - Refactorización de servicios legados y desarrollo de nuevas APIs en la plataforma BriteCore; actualización de herramientas internas de Python 2 a Python 3
     technologies:
       - Python
       - JavaScript
@@ -37,13 +37,13 @@ experience:
 
   - id: blackboard
     company: Blackboard
-    role: Líder Técnico
+    role: Ingeniero de Software Senior
     type: fulltime
     location: Remoto
     start_date: "2020-02"
     end_date: "2022-06"
     summary: >-
-      Líder técnico de los equipos de Development y Relations. Lideré el
+      Líder técnico de los equipos de Development y Relations. A cargo del
       diseño e implementación de un nuevo servicio LTI que desacopló
       funcionalidad del monolito legado dentro del LMS de Blackboard.
     responsibilities:
@@ -52,7 +52,8 @@ experience:
       - Conducción de revisiones de diseño y decisiones arquitectónicas
       - Mentoría a ingenieros y revisiones de código
     achievements:
-      - Diseñé e implementé un nuevo servicio LTI serverless que desacopló funcionalidad del monolito del LMS
+      - Diseño e implementación de un servicio LTI serverless que desacopló funcionalidad del monolito del LMS, usado en toda la base de clientes de Blackboard y con más de 10 millones de solicitudes
+      - Líder técnico de los equipos de Development y Relations, a cargo de revisiones de diseño, decisiones de arquitectura y mentoría
       - Migración de integración LMS a stack serverless usando servicios en la nube de AWS
       - Construcción de pipelines de despliegue para la nueva infraestructura serverless
     technologies:
@@ -77,7 +78,7 @@ experience:
     end_date: "2019-12"
     summary: >-
       Ingeniero fullstack en el equipo de investigación y desarrollo.
-      Construí pruebas de concepto mientras contribuía al proyecto de
+      Construcción de pruebas de concepto y contribución al proyecto de
       división del monolito — migrando un monolito MVC fintech a una
       arquitectura cloud basada en eventos.
     responsibilities:
@@ -106,7 +107,7 @@ experience:
     end_date: "2017-10"
     summary: >-
       Arquitecto de software en una implementación BPM construida sobre
-      Bizagi. Lideré el diseño de los procesos de negocio y sus
+      Bizagi. A cargo del diseño de los procesos de negocio y sus
       integraciones a través de sistemas bancarios empresariales.
     responsibilities:
       - Diseño de procesos BPM en Bizagi para flujos de trabajo bancarios empresariales
