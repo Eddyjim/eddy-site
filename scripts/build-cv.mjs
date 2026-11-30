@@ -212,7 +212,7 @@ function designedShort (data, locale) {
     const company = tex(String(e.company).split('—')[0].trim())
     // Skip index 0: it has already been promoted into Selected Impact, and
     // repeating it here would burn scarce one-page space on duplicate text.
-    const achievements = (e.achievements ?? []).slice(1, 3)
+    const achievements = (e.achievements ?? []).slice(1, 4)
       .map((a) => `  \\item ${tex(a)}`).join('\n')
     return `{\\small\\bfseries ${company}}\\hfill{\\scriptsize\\color{muted}${range(e, locale, { compact: true })}}\\par
 {\\footnotesize\\color{accent}${tex(e.role)}}\\par
@@ -238,10 +238,18 @@ ${achievements}
   // 34%-wide sidebar filtered to `featured: true`, which silently dropped 32 of
   // 52 skills — including half the AI stack and all the AWS detail. Never solve
   // a fitting problem by deleting content the reader came for.
-  const stack = skills.map((cat) =>
-    `{\\scriptsize\\bfseries ${tex(cat.name)}}\\ {\\scriptsize\\color{muted}${cat.skills.map((s) => tex(s.name)).join(' \\textperiodcentered\\ ')}}\\par
-\\vspace{0.5mm}
-`).join('')
+  // The AI categories lead and get a larger face: they are the headline of the
+  // profile, and at scriptsize they read the same as Ruby and Apache Struts.
+  // Every category is still printed, so assertFullCoverage keeps holding.
+  const AI_SLUGS = ['ai-llm-tooling', 'agent-engineering']
+  const row = (cat, size) =>
+    `{\\${size}\\bfseries ${tex(cat.name)}}\\ {\\${size}\\color{muted}${cat.skills.map((s) => tex(s.name)).join(' \\textperiodcentered\\ ')}}\\par
+\\vspace{0.9mm}
+`
+  const stack =
+    skills.filter((c) => AI_SLUGS.includes(c.slug)).map((c) => row(c, 'footnotesize')).join('') +
+    '\\vspace{0.6mm}\n' +
+    skills.filter((c) => !AI_SLUGS.includes(c.slug)).map((c) => row(c, 'scriptsize')).join('')
 
   const edu = education.map((e) =>
     `{\\footnotesize\\bfseries ${tex(e.degree)}}\\par
