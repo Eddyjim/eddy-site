@@ -2,11 +2,10 @@ projects:
   - id: policy-ai-agent
     title: Agente de IA para Pólizas
     description: >-
-      Construí un agente de IA sobre la plataforma SaaS BriteCore que
+      Agente de IA sobre la plataforma SaaS BriteCore que
       produce vistas resumidas de pólizas de seguros, reduciendo el tiempo
       que los usuarios finales dedican a consultas manuales. Incluye el
-      harness del agente, recuperación RAG sobre datos de pólizas y
-      trazas y evaluación con Langfuse.
+      harness del agente, RAG sobre datos de pólizas y trazas con Langfuse.
     technologies:
       - Python
       - LLM
@@ -36,9 +35,9 @@ projects:
   - id: monolith-split
     title: División de Monolito
     description: >-
-      Construí la prueba de concepto que validó la migración de un monolito
-      MVC hacia una arquitectura en la nube basada en eventos, y luego me
-      sumé al equipo de implementación para el despliegue más amplio que
+      Construcción de la prueba de concepto que validó la migración de un
+      monolito MVC hacia una arquitectura en la nube basada en eventos, y
+      participación en el equipo de implementación del despliegue más amplio que
       mejoró la escalabilidad y la mantenibilidad.
     technologies:
       - Python

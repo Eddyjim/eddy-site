@@ -52,6 +52,11 @@ the PDFs. Run `npm run cv` (optionally `npm run cv -- en` or `-- en:short`).
 - Six variants: `{en,es}` × `{short, detailed, ats}`, defined in `VARIANTS` in
   `scripts/build-cv.mjs`. Short CVs have an enforced 1-page budget; the build
   fails if exceeded.
+- The short CVs leave out any skill flagged `short_cv: false` in
+  `skills.*.yaml` (keep EN and ES in step). Detailed and ATS print every skill.
+  The build fails if a variant drops a skill that is not flagged.
+- The short CVs have no Selected Impact block: each role prints its first four
+  achievements, so keep `achievements` ordered strongest-first.
 - The `ats` variants are single-column and plain, for job-portal uploads. The
   two-column designed layout interleaves skills and job titles when a parser
   extracts text, which is why the plain twin exists. Keep them single-column,
