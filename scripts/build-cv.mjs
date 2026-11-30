@@ -198,6 +198,31 @@ function impactLines (experience, n = 3) {
     .filter(Boolean)
 }
 
+/** AI categories lead every designed CV: they are the headline of the profile. */
+const AI_SLUGS = ['ai-llm-tooling', 'agent-engineering']
+
+function aiFirst (skills) {
+  return [
+    ...skills.filter((c) => AI_SLUGS.includes(c.slug)),
+    ...skills.filter((c) => !AI_SLUGS.includes(c.slug))
+  ]
+}
+
+/**
+ * Core-stack strip. Sits above the summary so the keyword scan is satisfied in
+ * the first seconds; shared by the short and detailed CVs.
+ */
+function coreStrip (skills, locale) {
+  const core = coreStack(skills)
+  return core.length
+    ? `{\\scriptsize\\bfseries\\color{accent}${tex(locale === 'es' ? 'STACK PRINCIPAL' : 'CORE STACK')}}\\ \\ {\\footnotesize ${core.map(tex).join(' \\textperiodcentered\\ ')}}\\par
+\\vspace{1.3mm}
+{\\color{rulealt}\\rule{\\linewidth}{0.4pt}}\\par
+\\vspace{1.8mm}
+`
+    : ''
+}
+
 function designedShort (data, locale) {
   const w = WORDS[locale]
   const { profile, experience, education, skills } = data
@@ -241,15 +266,14 @@ ${achievements}
   // The AI categories lead and get a larger face: they are the headline of the
   // profile, and at scriptsize they read the same as Ruby and Apache Struts.
   // Every category is still printed, so assertFullCoverage keeps holding.
-  const AI_SLUGS = ['ai-llm-tooling', 'agent-engineering']
   const row = (cat, size) =>
     `{\\${size}\\bfseries ${tex(cat.name)}}\\ {\\${size}\\color{muted}${cat.skills.map((s) => tex(s.name)).join(' \\textperiodcentered\\ ')}}\\par
 \\vspace{0.9mm}
 `
   const stack =
-    skills.filter((c) => AI_SLUGS.includes(c.slug)).map((c) => row(c, 'footnotesize')).join('') +
+    aiFirst(skills).filter((c) => AI_SLUGS.includes(c.slug)).map((c) => row(c, 'footnotesize')).join('') +
     '\\vspace{0.6mm}\n' +
-    skills.filter((c) => !AI_SLUGS.includes(c.slug)).map((c) => row(c, 'scriptsize')).join('')
+    aiFirst(skills).filter((c) => !AI_SLUGS.includes(c.slug)).map((c) => row(c, 'scriptsize')).join('')
 
   const edu = education.map((e) =>
     `{\\footnotesize\\bfseries ${tex(e.degree)}}\\par
@@ -265,22 +289,11 @@ ${(profile.languages ?? []).map((l) =>
 `
     : ''
 
-  // Core strip sits above the summary so the keyword scan is satisfied in the
-  // first seconds, while Selected Impact keeps the prime reading position.
-  const core = coreStack(skills)
-  const coreStrip = core.length
-    ? `{\\scriptsize\\bfseries\\color{accent}${tex(locale === 'es' ? 'STACK PRINCIPAL' : 'CORE STACK')}}\\ \\ {\\footnotesize ${core.map(tex).join(' \\textperiodcentered\\ ')}}\\par
-\\vspace{1.3mm}
-{\\color{rulealt}\\rule{\\linewidth}{0.4pt}}\\par
-\\vspace{1.8mm}
-`
-    : ''
-
   // 1.2cm, matching what the previous ES one-pager used: Spanish runs 15-30%
   // longer than English, and the Spanish edition is what sets this budget.
   return `${preamble({ margin: '1.2cm', fontSize: '10pt' })}${sectionMacro}
 \\begin{document}
-${designedHeader(profile, locale)}${coreStrip}{\\small ${tex(profile.summary)}}\\par
+${designedHeader(profile, locale)}${coreStrip(skills, locale)}{\\small ${tex(profile.summary)}}\\par
 \\vspace{1.2mm}
 
 \\cvsection{${tex(w.impact)}}
@@ -312,60 +325,73 @@ ${stack}
  * earns its space by surfacing three achievements the reader would otherwise
  * miss; here every achievement is already printed under its role, so an Impact
  * block would only duplicate text.
+ *
+ * Built to be scanned, not read: the core-stack strip carries the keyword
+ * screen at the top, so the full Stack moves below Experience instead of
+ * opening the document as a wall of small type. Bullets are a size up from the
+ * metadata around them, and roles are separated by a hairline.
  */
 function designedDetailed (data, locale) {
   const w = WORDS[locale]
   const { profile, experience, education, projects, skills } = data
 
-  const roles = experience.map((e) => {
+  // Roles past the third are the short CV's "Earlier" block. Their summaries
+  // restate the job title, so they render compact: no summary paragraph.
+  const RECENT = 3
+
+  const roles = experience.map((e, i) => {
     const items = (e.achievements ?? []).map((a) => `  \\item ${tex(a)}`).join('\n')
     const stack = (e.technologies ?? []).length
-      ? `\\vspace{0.7mm}\n{\\scriptsize\\color{muted}\\textbf{${tex(w.tech)}:} ${(e.technologies ?? []).map(tex).join(' \\textperiodcentered\\ ')}}\\par`
+      ? `\\vspace{1mm}\n{\\scriptsize\\color{muted}\\textbf{\\color{accent}${tex(w.tech)}}\\ ${(e.technologies ?? []).map(tex).join(' \\textperiodcentered\\ ')}}\\par`
       : ''
-    return `{\\small\\bfseries ${tex(e.role)}}\\hfill{\\scriptsize\\color{muted}${range(e, locale)}}\\par
+    const summary = i < RECENT && e.summary
+      ? `\\vspace{0.8mm}\n{\\footnotesize\\color{muted}${tex(e.summary)}}\\par\n`
+      : ''
+    const gap = i < RECENT ? ['1.4mm', '1.6mm'] : ['1mm', '1.2mm']
+    const divider = i < experience.length - 1
+      ? `\\vspace{${gap[0]}}\n{\\color{rulealt!45}\\rule{\\linewidth}{0.3pt}}\\par\n\\vspace{${gap[1]}}\n`
+      : '\\vspace{1mm}\n'
+    return `\\begin{samepage}
+{\\normalsize\\bfseries ${tex(e.role)}}\\hfill{\\scriptsize\\color{muted}${range(e, locale)}}\\par
 {\\footnotesize\\color{accent}${tex(e.company)}}${e.location ? `{\\scriptsize\\color{muted}\\ \\textperiodcentered\\ ${tex(e.location)}}` : ''}\\par
-\\vspace{0.6mm}
-{\\footnotesize ${tex(e.summary)}}\\par
-\\vspace{0.6mm}
-{\\footnotesize\\begin{itemize}
+${summary}\\vspace{1mm}
+{\\${i < RECENT ? 'small' : 'footnotesize'}\\begin{itemize}
 ${items}
 \\end{itemize}}
 ${stack}
-\\vspace{2.6mm}
-`
+\\end{samepage}
+${divider}`
   }).join('')
 
-  const stackAll = skills.map((cat) =>
-    `{\\footnotesize\\bfseries ${tex(cat.name)}}\\ {\\footnotesize\\color{muted}${cat.skills.map((s) => tex(s.name)).join(' \\textperiodcentered\\ ')}}\\par\\vspace{1mm}`
+  const stackAll = aiFirst(skills).map((cat) =>
+    `{\\footnotesize\\bfseries ${tex(cat.name)}}\\ {\\footnotesize\\color{muted}${cat.skills.map((s) => tex(s.name)).join(' \\textperiodcentered\\ ')}}\\par\\vspace{0.8mm}`
   ).join('\n')
 
   const proj = projects.map((p) =>
     `{\\footnotesize\\bfseries ${tex(p.title)}}\\par
 {\\footnotesize ${tex(p.description)}}\\par
 ${(p.technologies ?? []).length ? `{\\scriptsize\\color{muted}${(p.technologies ?? []).map(tex).join(' \\textperiodcentered\\ ')}}\\par` : ''}
-\\vspace{1.8mm}
+\\vspace{1.4mm}
 `).join('')
 
   const edu = education.map((e) =>
-    `{\\footnotesize\\bfseries ${tex(e.degree)}}${e.field ? `{\\footnotesize , ${tex(e.field)}}` : ''}\\hfill{\\scriptsize\\color{muted}${year(e.start_date) ?? ''}–${year(e.end_date) ?? ''}}\\par
-{\\scriptsize\\color{muted}${tex(e.institution)}${e.details ? ` \\textperiodcentered\\ ${tex(e.details)}` : ''}}\\par
+    `\\begin{samepage}{\\footnotesize\\bfseries ${tex(e.degree)}}${e.field ? `{\\footnotesize , ${tex(e.field)}}` : ''}\\hfill{\\scriptsize\\color{muted}${year(e.start_date) ?? ''}–${year(e.end_date) ?? ''}}\\par
+{\\scriptsize\\color{muted}${tex(e.institution)}${e.details ? ` \\textperiodcentered\\ ${tex(e.details)}` : ''}}\\par\\end{samepage}
 \\vspace{1.6mm}
 `).join('')
 
-  return `${preamble({ margin: '1.5cm', fontSize: '10pt' })}${sectionMacro}
+  return `${preamble({ margin: '1.25cm', fontSize: '10pt' })}${sectionMacro}\\setlist[itemize]{itemsep=1pt}
 \\begin{document}
-${designedHeader(profile, locale)}
-{\\small ${tex(profile.summary)}}\\par
+${designedHeader(profile, locale)}${coreStrip(skills, locale)}{\\small ${tex(profile.summary)}}\\par
+\\vspace{1.5mm}
 
-% Stack precedes Experience deliberately: this is a technical profile, and when
-% it sat after seven roles it landed on page 2, out of sight during the initial
-% keyword screen.
+\\cvsection{${tex(w.experience)}}
+${roles}
+\\vspace{1.5mm}
 \\cvsection{${tex(w.stack)}}
 ${stackAll}
 
 \\vspace{1.5mm}
-\\cvsection{${tex(w.experience)}}
-${roles}
 \\cvsection{${tex(w.projects)}}
 ${proj}
 \\cvsection{${tex(w.education)}}
